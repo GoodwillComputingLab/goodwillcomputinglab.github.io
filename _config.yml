@@ -6,12 +6,12 @@
 # 'jekyll serve'. If you change this file, please restart the server process.
 
 # Site settings
-title: The Tiwari Lab
+title: Goodwill Computing Lab
 email: d.tiwari@northeastern.edu
 description: > # this means to ignore newlines until "baseurl:"
-  Website of the TiwariLab.
+  The Goodwill Computing Lab at Northeastern University builds better high-performance and quantum computing systems for science and society.
 baseurl: ""
-url: ""
+url: "https://goodwillcomputinglab.github.io"
 
 include:
   - .htaccess

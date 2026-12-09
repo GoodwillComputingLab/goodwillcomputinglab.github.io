@@ -1,5 +1,5 @@
 ---
-title: "Goodwill Labs"
+title: "Goodwill Computing Lab"
 layout: homelay
 excerpt: "Goodwill Lab at Northeastern University."
 sitemap: false
@@ -97,6 +97,30 @@ permalink: /
     <span class="sr-only">Next</span>
   </a>
 </div>
+
+{% assign latest = site.data.publications | first %}
+<section class="home-pubs" markdown="0">
+  <div class="home-section-head">
+    <h2>Recent publications</h2>
+    <a class="home-section-link" href="{{ base }}/publications">All publications &rarr;</a>
+  </div>
+  <ol class="home-pub-list">
+    {% for pub in latest.elements limit: 5 %}
+    {% assign pub_url = pub.paper-link | default: pub.link %}
+    <li class="home-pub">
+      <span class="home-pub-venue">{{ pub.conference }}</span>
+      <div class="home-pub-body">
+        {% if pub_url and pub_url != "" %}
+        <a class="home-pub-title" href="{{ pub_url }}" target="_blank" rel="noopener">{{ pub.paper }}</a>
+        {% else %}
+        <span class="home-pub-title">{{ pub.paper }}</span>
+        {% endif %}
+        <span class="home-pub-authors">{{ pub.authors }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
 <section class="home-bottom" markdown="0">
   <div class="home-panel home-visitors">

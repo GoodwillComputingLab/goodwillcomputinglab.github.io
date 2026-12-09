@@ -239,6 +239,98 @@ html, body { overflow-x: hidden; }
   }
 }
 
+/* ---------- Recent publications ---------- */
+.home-pubs { margin: 0 0 34px; }
+
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    color: var(--c-heading);
+    font-size: 24px;
+    font-weight: 700;
+  }
+}
+
+.home-section-link {
+  color: $home-red;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &:hover, &:focus { color: $home-red-dark; }
+}
+
+.home-pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--c-line);
+  border-radius: $home-radius;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.home-pub {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--c-line);
+  transition: background-color .18s ease;
+
+  &:first-child { border-top: 0; }
+  &:hover { background: var(--c-surface-2); }
+}
+
+.home-pub-venue {
+  flex: 0 0 auto;
+  min-width: 112px;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba($home-red, .09);
+  color: $home-red;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.home-pub-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.home-pub-title {
+  color: var(--c-heading);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+a.home-pub-title:hover,
+a.home-pub-title:focus { color: $home-red; text-decoration: none; }
+
+.home-pub-authors {
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .home-pub { flex-direction: column; gap: 8px; padding: 14px 16px; }
+  .home-pub-venue { min-width: 0; }
+}
+
 /* ---------- Bottom band: visitor map + affiliation ---------- */
 .home-bottom {
   display: grid;

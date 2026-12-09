@@ -155,6 +155,9 @@ html[data-theme="dark"] {
   .home-btn-ghost:hover, .home-btn-ghost:focus { border-color: var(--c-accent); color: var(--c-accent); }
   .home-card-link, .home-panel-foot, .home-eyebrow { color: var(--c-accent); }
   .home-card-icon { color: var(--c-accent); background: rgba(255, 92, 114, .12); }
+  .home-section-link, .home-pub-venue { color: var(--c-accent); }
+  .home-pub-venue { background: rgba(255, 92, 114, .12); }
+  a.home-pub-title:hover, a.home-pub-title:focus { color: var(--c-accent); }
   .home-eyebrow { background: rgba(255, 92, 114, .12); }
 
   /* publications */
