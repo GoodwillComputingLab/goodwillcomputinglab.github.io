@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Light / dark theme
+   The theme is chosen in _includes/theme-init.html, which sets
+   <html data-theme="light|dark"> before the page paints:
+     - default: light 07:00–19:00 local time, dark otherwise
+     - Light / Dark picked in the navbar: the visitor's choice, remembered in localStorage
+   Colors shared by the site live in the CSS variables below.
+   ========================================================================== */
+
+:root {
+  --c-bg:        #ffffff;
+  --c-surface:   #ffffff;
+  --c-surface-2: #f7f8fa;
+  --c-text:      #333333;
+  --c-muted:     #5b6470;
+  --c-heading:   #1f2328;
+  --c-line:      #e6e8eb;
+  --c-link:      #337ab7;
+  --c-accent:    #c8102e;
+  --shadow-sm:   0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+  --shadow-lg:   0 10px 28px rgba(16, 24, 40, .10);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --c-bg:        #0f1318;
+  --c-surface:   #161b22;
+  --c-surface-2: #1d232c;
+  --c-text:      #d3d8de;
+  --c-muted:     #9aa4b0;
+  --c-heading:   #f0f2f5;
+  --c-line:      #2b323c;
+  --c-link:      #7cb3f0;
+  --c-accent:    #ff5c72;
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-lg:   0 12px 30px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* ---------- Theme switch in the navbar ---------- */
+.theme-switch > .dropdown-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-icon {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+
+  svg { width: 18px; height: 18px; display: none; }
+}
+
+html[data-theme="light"] .theme-icon .ti-sun,
+html[data-theme="dark"]  .theme-icon .ti-moon { display: block; }
+
+
+.theme-menu {
+  min-width: 140px;
+
+  > li > a {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px !important;
+  }
+
+  .theme-check {
+    width: 14px;
+    color: var(--c-accent);
+    visibility: hidden;
+  }
+
+  small { color: var(--c-muted); }
+}
+
+html[data-theme="light"] .theme-menu [data-theme-pref="light"] .theme-check,
+html[data-theme="dark"]  .theme-menu [data-theme-pref="dark"]  .theme-check { visibility: visible; }
+
+/* ==========================================================================
+   Dark-mode overrides for Bootstrap and the individual pages
+   ========================================================================== */
+/* Base element colors use :where() so they have the lowest possible
+   specificity: any component's own color (cards, buttons, chips) wins. */
+:where(html[data-theme="dark"]) :where(h1, h2, h3, h4, h5, h6) { color: var(--c-heading); }
+:where(html[data-theme="dark"]) a { color: var(--c-link); }
+:where(html[data-theme="dark"]) a:hover,
+:where(html[data-theme="dark"]) a:focus { color: lighten(#7cb3f0, 8%); }
+
+html[data-theme="dark"] {
+
+  hr { border-top-color: var(--c-line); }
+  blockquote { border-left-color: var(--c-line); color: var(--c-muted); }
+  code { background: var(--c-surface-2); color: #ff8fa0; }
+  pre  { background: var(--c-surface-2); border-color: var(--c-line); color: var(--c-text); }
+  .table > thead > tr > th, .table > tbody > tr > td, .table > tbody > tr > th { border-color: var(--c-line); }
+  .well  { background: var(--c-surface-2); border-color: var(--c-line); box-shadow: none; }
+  .panel { background: var(--c-surface); border-color: var(--c-line); }
+  .text-muted { color: var(--c-muted); }
+  .highlight { color: var(--c-accent); }
+
+  /* navbar */
+  .navbar-default {
+    background: rgba(18, 23, 29, .96);
+    border-color: var(--c-line);
+  }
+  .navbar-default .navbar-nav > li > a { color: var(--c-muted); }
+  .navbar-default .navbar-nav > li > a:hover,
+  .navbar-default .navbar-nav > li > a:focus,
+  .navbar-default .navbar-nav > .open > a,
+  .navbar-default .navbar-nav > .open > a:hover,
+  .navbar-default .navbar-nav > .open > a:focus { background: var(--c-surface-2); color: var(--c-heading); }
+  .navbar-default .navbar-nav > li > a .caret { border-top-color: currentColor; }
+  .navbar-default .navbar-toggle { border-color: var(--c-line); }
+  .navbar-default .navbar-toggle:hover,
+  .navbar-default .navbar-toggle:focus { background: var(--c-surface-2); }
+  .navbar-default .navbar-toggle .icon-bar { background-color: var(--c-muted); }
+  .navbar-default .navbar-collapse { border-color: var(--c-line); }
+
+  .dropdown-menu {
+    background: var(--c-surface);
+    border-color: var(--c-line);
+    box-shadow: var(--shadow-lg);
+  }
+  .dropdown-menu > li > a { color: var(--c-text); }
+  .dropdown-menu > li > a:hover,
+  .dropdown-menu > li > a:focus { background: var(--c-surface-2); color: var(--c-heading); }
+  @media (max-width: 767px) {
+    .navbar-default .navbar-nav .open .dropdown-menu > li > a { color: var(--c-muted); }
+    .navbar-default .navbar-nav .open .dropdown-menu > li > a:hover { color: var(--c-heading); }
+  }
+
+  /* footer */
+  #footer.panel { background: transparent; border: 0; }
+  #footer .panel-footer {
+    background: var(--c-surface);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  /* homepage: the NEU logo is a white JPG, so show it on a white tile */
+  .home-affiliation img {
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 10px !important;
+  }
+  .home-btn-ghost:hover, .home-btn-ghost:focus { border-color: var(--c-accent); color: var(--c-accent); }
+  .home-card-link, .home-panel-foot, .home-eyebrow { color: var(--c-accent); }
+  .home-card-icon { color: var(--c-accent); background: rgba(255, 92, 114, .12); }
+  .home-eyebrow { background: rgba(255, 92, 114, .12); }
+
+  /* publications */
+  .pub-entry { border-bottom-color: var(--c-line); }
+  .pub-title, .year-nav-title { color: var(--c-heading); }
+  .pub-authors { color: var(--c-muted); }
+  .pub-link { background: var(--c-surface-2); color: var(--c-link); }
+  .year-nav { border-color: var(--c-line); }
+  .year-nav a { background: var(--c-surface); border-color: var(--c-line); color: var(--c-link); }
+  .pub-link:hover, .year-nav a:hover { background: #DC143C; border-color: #DC143C; color: #fff; }
+
+  /* join us */
+  .join-hero { border-bottom-color: var(--c-line); }
+  .join-kicker { color: var(--c-accent); }
+  .join-email { color: var(--c-muted); }
+  .join-info-card { background: var(--c-surface-2); }
+  .join-button, .join-button:hover { color: #fff; }
+
+  /* community */
+  .community-page, .community-section li { color: var(--c-text); }
+  .community-page h1, .community-section h2 { color: var(--c-heading); }
+  .community-section h2 { border-bottom-color: var(--c-line); }
+  .community-note { background: var(--c-surface-2); border-left-color: #4a5563; color: var(--c-muted); }
+
+  /* open-source artifacts */
+  .artifact-intro, .artifact-stats-inline { color: var(--c-muted); }
+  .artifact-desc { color: var(--c-text); }
+  .artifact-text h3 { color: var(--c-accent); }
+  .artifact-thumb { background: #fff; border-radius: 8px; }   /* thumbnails are drawn on white */
+  .artifact-buttons a { background: var(--c-surface-2); border-color: var(--c-line); color: var(--c-text); }
+  .artifact-buttons a:hover { background: var(--c-line); color: var(--c-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}

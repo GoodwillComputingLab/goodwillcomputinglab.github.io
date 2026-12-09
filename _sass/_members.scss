@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Group Members page (_pages/members.md)
+   Colors come from the theme variables in _theme.scss, so the page follows
+   light / dark mode automatically.
+   ========================================================================== */
+
+$members-red: #c8102e;
+
+.members-page {
+  padding-bottom: 30px;
+}
+
+.members-header {
+  margin: 10px 0 8px;
+
+  h1 {
+    margin: 0 0 6px;
+    color: var(--c-heading);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 16px;
+  }
+}
+
+.members-section { margin-top: 38px; }
+
+.members-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-heading);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.members-count {
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba($members-red, .09);
+  color: var(--c-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- cards ---------- */
+.director-card,
+.member-card,
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.director-card {
+  max-width: 640px;
+  padding: 22px 26px;
+  border-left: 4px solid $members-red;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.member-card { padding: 16px 18px; }
+
+.member-card:hover,
+.friend-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba($members-red, .35);
+  box-shadow: var(--shadow-lg);
+}
+
+/* the global "#gridid img" rule adds margins/shadows; reset it here */
+#gridid .member-photo {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--c-surface-2);
+  box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4px var(--c-line);
+}
+
+#gridid .member-photo-lg {
+  width: 120px;
+  height: 120px;
+}
+
+.member-info {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.member-role {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--c-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.member-name {
+  display: inline-block;
+  color: var(--c-heading);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.director-card .member-name { font-size: 22px; }
+
+a.member-name:hover,
+a.member-name:focus {
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+.member-position {
+  margin-top: 4px;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 11px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  color: var(--c-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+
+  svg { flex: 0 0 auto; width: 14px; height: 14px; }
+
+  &:hover, &:focus {
+    border-color: $members-red;
+    background: $members-red;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+/* ---------- lab friends ---------- */
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.friend-card {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+}
+
+.friend-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba($members-red, .09);
+  color: var(--c-accent);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.friend-name { font-size: 16px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .friends-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .member-grid,
+  .friends-grid { grid-template-columns: 1fr; }
+
+  .director-card { padding: 18px; }
+  .director-card, .member-card { gap: 16px; }
+
+  #gridid .member-photo { width: 80px; height: 80px; }
+  #gridid .member-photo-lg { width: 96px; height: 96px; }
+  .director-card .member-name { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .director-card, .member-card, .friend-card, .member-chip { transition: none; }
+  .member-card:hover, .friend-card:hover { transform: none; }
+}

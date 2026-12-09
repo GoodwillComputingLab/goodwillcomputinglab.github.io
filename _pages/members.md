@@ -6,176 +6,100 @@ sitemap: false
 permalink: /members/
 ---
 
-# Group Members
+{% assign base = site.url | append: site.baseurl %}
+{% assign team = site.data.team_members %}
+{% capture icon_mail %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{% endcapture %}
+{% capture icon_home %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>{% endcapture %}
+{% capture icon_linkedin %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>{% endcapture %}
 
-<style>
-.members-heading {
-  margin-top: 34px;
-  margin-bottom: 22px;
-  font-weight: 700;
-  color: #333;
-}
+<div class="members-page" markdown="0">
 
-.director-card {
-  max-width: 760px;
-  margin: 18px 0 46px 0;
-  padding: 22px 26px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  border-radius: 20px;
-  background: #fafafa;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
+<header class="members-header">
+  <h1>Group Members</h1>
+  <p>The people behind the Goodwill Computing Lab at Northeastern University.</p>
+</header>
 
-.member-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(280px, 1fr));
-  column-gap: 80px;
-  row-gap: 34px;
-  margin-bottom: 46px;
-}
+<!-- Director -->
+<section class="members-section">
+  <h2 class="members-heading">Director</h2>
+  <div class="director-card">
+    <img src="{{ base }}/images/teampic/web/{{ team.pi.photo }}" class="member-photo member-photo-lg" alt="{{ team.pi.name }}">
+    <div class="member-info">
+      <span class="member-role">Lab Director</span>
+      <div class="member-name">{{ team.pi.name }}</div>
+      <div class="member-actions">
+        <a class="member-chip" href="mailto:{{ team.pi.email }}">{{ icon_mail }}{{ team.pi.email }}</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-.member-card {
-  padding: 16px 18px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  border-radius: 18px;
-  background: #fff;
-  transition: 0.2s ease;
-}
-
-.member-card:hover {
-  background: #fafafa;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-}
-
-.member-photo {
-  width: 112px;
-  height: 112px;
-  flex: 0 0 112px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
-  background: #eee;
-}
-
-.member-info {
-  text-align: left;
-  line-height: 1.35;
-}
-
-.member-name {
-  display: inline-block;
-  margin-bottom: 4px;
-  font-size: 20px;
-  font-weight: 650;
-  color: #333;
-  text-decoration: none;
-}
-
-.member-name:hover {
-  color: #c8102e;
-  text-decoration: none;
-}
-
-.member-link {
-  display: inline-block;
-  margin-top: 3px;
-  font-size: 16px;
-  color: #666;
-  text-decoration: none;
-}
-
-.member-link:hover {
-  color: #c8102e;
-  text-decoration: none;
-}
-
-.member-position {
-  display: block;
-  margin-top: 5px;
-  font-size: 15px;
-  color: #666;
-}
-
-.friends-card {
-  max-width: 760px;
-  margin: 18px 0 40px 0;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: #fafafa;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  .member-grid {
-    grid-template-columns: 1fr;
-    row-gap: 22px;
-  }
-
-  .director-card,
-  .member-card {
-    gap: 18px;
-  }
-
-  .member-photo {
-    width: 96px;
-    height: 96px;
-    flex-basis: 96px;
-  }
-
-  .member-name {
-    font-size: 18px;
-  }
-}
-</style>
-
-<h3 class="members-heading">Director</h3>
-
-<div class="director-card" markdown="0">
-<img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ site.data.team_members.pi.photo }}" class="member-photo" alt="{{ site.data.team_members.pi.name }}">
-<div class="member-info">
-<div class="member-name">{{ site.data.team_members.pi.name }}</div>
-<i class="member-position">{{ site.data.team_members.pi.email }}</i>
-</div>
-</div>
-
-{% for student_group in site.data.team_members.student_categories %}
-
-<h3 class="members-heading">{{ student_group.text }}</h3>
-
-<div class="member-grid" markdown="0">
-
-{% for member in student_group.individuals %}
-
-<div class="member-card">
-{% if member.photo == nil %}
-<img src="{{ site.url }}{{ site.baseurl }}/images/teampic/bio-photo.jpg" class="member-photo" alt="{{ member.name }}">
-{% else %}
-<img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ member.photo }}" class="member-photo" alt="{{ member.name }}">
-{% endif %}
-<div class="member-info">
-<a href="mailto:{{ member.email }}" class="member-name">{{ member.name }}</a><br>
-{% if member.webpage %}
-<a href="{{ member.webpage }}" class="member-link">Home Page</a>
-{% endif %}
-<i class="member-position">{{ member.position }}</i>
-</div>
-</div>
-
+<!-- Students and alumni -->
+{% for group in team.student_categories %}
+<section class="members-section">
+  <h2 class="members-heading">{{ group.text | strip }} <span class="members-count">{{ group.individuals | size }}</span></h2>
+  <div class="member-grid">
+    {% for member in group.individuals %}
+    <div class="member-card">
+      {% if member.photo %}
+      <img src="{{ base }}/images/teampic/web/{{ member.photo }}" class="member-photo" alt="{{ member.name | strip }}" loading="lazy">
+      {% else %}
+      <img src="{{ base }}/images/teampic/web/bio-photo.jpg" class="member-photo" alt="{{ member.name | strip }}" loading="lazy">
+      {% endif %}
+      <div class="member-info">
+        {% if member.webpage %}
+        <a class="member-name" href="{{ member.webpage }}" target="_blank" rel="noopener">{{ member.name | strip }}</a>
+        {% else %}
+        <div class="member-name">{{ member.name | strip }}</div>
+        {% endif %}
+        {% if member.position %}<div class="member-position">{{ member.position | strip }}</div>{% endif %}
+        <div class="member-actions">
+          {% if member.webpage %}
+            {% if member.webpage contains 'linkedin.com' %}
+            <a class="member-chip" href="{{ member.webpage }}" target="_blank" rel="noopener">{{ icon_linkedin }}LinkedIn</a>
+            {% else %}
+            <a class="member-chip" href="{{ member.webpage }}" target="_blank" rel="noopener">{{ icon_home }}Home Page</a>
+            {% endif %}
+          {% endif %}
+          {% if member.email %}
+          <a class="member-chip" href="mailto:{{ member.email | strip }}" title="{{ member.email | strip }}">{{ icon_mail }}Email</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 {% endfor %}
 
-</div>
+<!-- Lab friends -->
+<section class="members-section">
+  <h2 class="members-heading">Goodwill Lab Friends <span class="members-count">{{ team.friends | size }}</span></h2>
+  <div class="friends-grid">
+    {% for friend in team.friends %}
+    {% assign parts = friend.name | strip | split: ' ' %}
+    <div class="friend-card">
+      <span class="friend-avatar" aria-hidden="true">{{ parts.first | slice: 0 }}{% if parts.size > 1 %}{{ parts.last | slice: 0 }}{% endif %}</span>
+      <div class="member-info">
+        {% if friend.webpage %}
+        <a class="member-name friend-name" href="{{ friend.webpage }}" target="_blank" rel="noopener">{{ friend.name | strip }}</a>
+        {% else %}
+        <div class="member-name friend-name">{{ friend.name | strip }}</div>
+        {% endif %}
+        {% if friend.info %}<div class="member-position">{{ friend.info }}</div>{% endif %}
+        {% if friend.webpage %}
+        <div class="member-actions">
+          {% if friend.webpage contains 'linkedin.com' %}
+          <a class="member-chip" href="{{ friend.webpage }}" target="_blank" rel="noopener">{{ icon_linkedin }}LinkedIn</a>
+          {% else %}
+          <a class="member-chip" href="{{ friend.webpage }}" target="_blank" rel="noopener">{{ icon_home }}Home Page</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
-{% endfor %}
-
-<h3 class="members-heading">Goodwill Lab Friends</h3>
-
-<div class="friends-card" markdown="0">
-{% for member in site.data.team_members.friends %}
-<p><b>{{ member.name }}</b> {{ member.info }}</p>
-{% endfor %}
 </div>

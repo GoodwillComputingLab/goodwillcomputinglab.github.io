@@ -6,49 +6,62 @@ sitemap: false
 permalink: /
 ---
 
-<!-- <div class="homepage-intro" markdown="1">
+{% assign base = site.url | append: site.baseurl %}
 
-**Goodwill Lab** develops high-performance computing (HPC) and quantum computing systems that are better, more accessible, and useful for solving problems of societal importance.
+<section class="home-hero" markdown="0">
+  <p class="home-eyebrow">Goodwill Computing Lab &middot; Northeastern University</p>
 
-We also prepare the next generation of students and educators to take advantage of parallel computing systems through research, open-source artifacts, and outreach.
+  <h1 class="home-title">Goodwill Lab</h1>
 
-</div> -->
-
-<div class="homepage-hero" markdown="0">
-  <h1>Goodwill Lab</h1>
-
-  <p class="hero-subtitle">
+  <p class="home-subtitle">
     Building better high-performance and quantum computing systems for science and society.
   </p>
 
- <p class="hero-text">
-  The Goodwill Lab develops <span class="highlight">high-performance computing (HPC)</span>
-  and <span class="highlight">quantum computing systems</span> that are more efficient,
-  accessible, and useful for solving problems of societal importance. We also prepare
-  the next generation of students and educators through research,
-  <span class="highlight">open-source artifacts</span>, and outreach.
-</p>
+  <p class="home-text">
+    The Goodwill Lab develops <span class="highlight">high-performance computing (HPC)</span>
+    and <span class="highlight">quantum computing systems</span> that are more efficient,
+    accessible, and useful for solving problems of societal importance. We also prepare
+    the next generation of students and educators through research,
+    <span class="highlight">open-source artifacts</span>, and outreach.
+  </p>
 
-  <div class="hero-cards">
-    <div class="hero-card">
-      <h3>High-Performance Computing</h3>
-      <p>Designing scalable systems, tools, and methods for modern scientific workloads.</p>
-    </div>
-
-    <div class="hero-card">
-      <h3>Quantum Computing</h3>
-      <p>Exploring emerging quantum systems and their role in future computing workflows.</p>
-    </div>
-
-    <div class="hero-card">
-      <h3>Education & Outreach</h3>
-      <p>Creating open-source artifacts and training opportunities for students and educators.</p>
-    </div>
+  <div class="home-actions">
+    <a class="home-btn home-btn-primary" href="{{ base }}/research">Explore our research</a>
+    <a class="home-btn home-btn-ghost" href="{{ base }}/publications">Publications</a>
+    <a class="home-btn home-btn-ghost" href="{{ base }}/join">Join us &rarr;</a>
   </div>
-</div>
+</section>
 
-<div id="homepageCarousel" class="carousel slide homepage-carousel" data-ride="carousel" data-interval="3000" markdown="0">
+<section class="home-cards" markdown="0">
+  <a class="home-card" href="{{ base }}/research">
+    <span class="home-card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/><path d="M7 6h.01M7 18h.01M11 6h6M11 18h6"/></svg>
+    </span>
+    <h3>High-Performance Computing</h3>
+    <p>Designing scalable systems, tools, and methods for modern scientific workloads.</p>
+    <span class="home-card-link">Learn more &rarr;</span>
+  </a>
 
+  <a class="home-card" href="{{ base }}/research">
+    <span class="home-card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>
+    </span>
+    <h3>Quantum Computing</h3>
+    <p>Exploring emerging quantum systems and their role in future computing workflows.</p>
+    <span class="home-card-link">Learn more &rarr;</span>
+  </a>
+
+  <a class="home-card" href="{{ base }}/outreach">
+    <span class="home-card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg>
+    </span>
+    <h3>Education &amp; Outreach</h3>
+    <p>Creating open-source artifacts and training opportunities for students and educators.</p>
+    <span class="home-card-link">Learn more &rarr;</span>
+  </a>
+</section>
+
+<div id="homepageCarousel" class="carousel slide home-carousel" data-ride="carousel" data-interval="4000" markdown="0">
   <ol class="carousel-indicators">
     <li data-target="#homepageCarousel" data-slide-to="0" class="active"></li>
     <li data-target="#homepageCarousel" data-slide-to="1"></li>
@@ -59,173 +72,79 @@ We also prepare the next generation of students and educators to take advantage 
 
   <div class="carousel-inner">
     <div class="item active">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/datacenter.jpg" alt="Data center">
+      <img src="{{ base }}/images/home/datacenter.jpg" alt="Data center">
     </div>
     <div class="item">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/alumni.jpg" alt="alumni">
+      <img src="{{ base }}/images/home/alumni.jpg" alt="Lab members and alumni" loading="lazy">
     </div>
     <div class="item">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/quantum_computer.jpg" alt="Quantum computer">
+      <img src="{{ base }}/images/home/quantum_computer.jpg" alt="Quantum computer" loading="lazy">
     </div>
-
     <div class="item">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/cooling_tower.jpg" alt="cooling">
+      <img src="{{ base }}/images/home/cooling_tower.jpg" alt="Data center cooling towers" loading="lazy">
     </div>
-
     <div class="item">
-      <img src="{{ site.url }}{{ site.baseurl }}/images/neu_campus_cropped.jpg" alt="Northeastern University campus">
+      <img src="{{ base }}/images/home/neu_campus_cropped.jpg" alt="Northeastern University campus" loading="lazy">
     </div>
   </div>
 
-
-<a class="left carousel-control" href="#homepageCarousel" role="button" data-slide="prev">
-  <span style="font-size:42px; color:white;">‹</span>
-  <span class="sr-only">Previous</span>
-</a>
-
-<a class="right carousel-control" href="#homepageCarousel" role="button" data-slide="next">
-  <span style="font-size:42px; color:white;">›</span>
-  <span class="sr-only">Next</span>
-</a>
-
-</div>
-
-<div class="homepage-lab-footer" markdown="0">
-  <a href="http://www.clustrmaps.com/map/Goodwillcomputinglab.github.io" 
-     title="Visit tracker for Goodwillcomputinglab.github.io"
-     class="visitor-map">
-    <img src="//www.clustrmaps.com/map_v2.png?d=3jjPhwShn5KTvAirDB2uR87q9F0ddIlzKPd3HJ1Sq8o" 
-         alt="Visitor map">
+  <a class="left carousel-control" href="#homepageCarousel" role="button" data-slide="prev">
+    <span class="home-carousel-arrow" aria-hidden="true">&lsaquo;</span>
+    <span class="sr-only">Previous</span>
   </a>
-
-  <div class="neu-logo-block" markdown="0">
-    <img src="{{ site.url }}{{ site.baseurl }}/images/sponsorpic/Logo_NEU.jpg" 
-         alt="Northeastern University Logo">
-  </div>
+  <a class="right carousel-control" href="#homepageCarousel" role="button" data-slide="next">
+    <span class="home-carousel-arrow" aria-hidden="true">&rsaquo;</span>
+    <span class="sr-only">Next</span>
+  </a>
 </div>
 
+<section class="home-bottom" markdown="0">
+  <div class="home-panel home-visitors">
+    <div class="home-panel-head">
+      <h4>Visitors from around the world</h4>
+      <span class="home-live-dot" title="Updated live">Live</span>
+    </div>
+    <div class="home-visitor-map" id="home-visitor-map">
+      <script type="text/javascript" id="mapmyvisitors"
+        src="https://mapmyvisitors.com/map.js?d=sUwa-HQCs7Vl_YDP_KE1PAo8LnIvOnjCO_mjSBER0fM&cl=ffffff&w=a"></script>
+      <noscript>
+        <a href="https://mapmyvisitors.com/web/1c9zo" title="Visit tracker">
+          <img src="https://mapmyvisitors.com/map.png?d=sUwa-HQCs7Vl_YDP_KE1PAo8LnIvOnjCO_mjSBER0fM&cl=ffffff" alt="Visitor map">
+        </a>
+      </noscript>
+    </div>
+    <script>
+      /* If the interactive MapMyVisitors widget has not rendered after 4s,
+         fall back to its static map image. */
+      setTimeout(function () {
+        var box = document.getElementById('home-visitor-map');
+        if (!box || box.querySelector('img, canvas, iframe, svg')) return;
+        /* If the static image cannot load either (service down or blocked),
+           hide the visitor card so the page never shows an empty box. */
+        var hide = function () {
+          var panel = box.closest('.home-panel');
+          if (panel) panel.style.display = 'none';
+          var band = box.closest('.home-bottom');
+          if (band) band.className += ' home-bottom--solo';
+        };
+        var link = document.createElement('a');
+        link.href = 'https://mapmyvisitors.com/web/1c9zo';
+        link.title = 'Visit tracker';
+        var img = new Image();
+        img.alt = 'Visitor map';
+        img.onerror = hide;
+        img.src = 'https://mapmyvisitors.com/map.png?d=sUwa-HQCs7Vl_YDP_KE1PAo8LnIvOnjCO_mjSBER0fM&cl=ffffff';
+        link.appendChild(img);
+        box.appendChild(link);
+        /* treat a very slow image as a failure too */
+        setTimeout(function () { if (!img.complete || !img.naturalWidth) hide(); }, 6000);
+      }, 4000);
+    </script>
+    <a class="home-panel-foot" href="https://mapmyvisitors.com/web/1c9zo" target="_blank" rel="noopener">View full visitor statistics &rarr;</a>
+  </div>
 
-<style>
-html, body {
-  overflow-x: hidden;
-}
-
-.homepage-hero {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 0 0 25px 0;
-  margin-bottom: 25px;
-}
-
-.homepage-hero h1 {
-  margin-top: 0;
-}
-
-.hero-subtitle {
-  color: #555;
-  margin-bottom: 14px;
-}
-
-.hero-text {
-  line-height: 1.7;
-  color: #444;
-  max-width: 980px;
-  margin-bottom: 26px;
-}
-
-.hero-cards {
-  display: flex;
-  gap: 18px;
-  flex-wrap: nowrap;
-  box-sizing: border-box;
-}
-
-.hero-card {
-  flex: 1;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 18px 20px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  border-left: 4px solid #cc0000;
-  background: #fcfcfc;
-  transition: all 0.2s ease;
-}
-
-.hero-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-}
-
-.hero-card h3 {
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 20px;
-}
-
-.hero-card p {
-  margin-bottom: 0;
-  line-height: 1.55;
-  color: #555;
-}
-
-.homepage-carousel {
-  width: 100%;
-  max-width: 100%;
-  margin-bottom: 25px;
-}
-
-.homepage-carousel .carousel-inner,
-.homepage-carousel .item,
-.homepage-carousel .item img {
-  width: 100%;
-  height: 380px;
-}
-
-.homepage-carousel .item img {
-  object-fit: cover;
-}
-
-@media (max-width: 768px) {
-  .homepage-hero {
-    padding: 0 15px 20px 15px;
-    margin: 0 0 20px 0;
-  }
-
-  .hero-subtitle,
-  .hero-text {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .hero-cards {
-    display: block;
-    width: 100%;
-  }
-
-  .hero-card {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 12px;
-    padding: 15px 16px;
-  }
-
-  .hero-card h3 {
-    font-size: 18px;
-    line-height: 1.25;
-  }
-
-  .homepage-carousel .carousel-inner,
-  .homepage-carousel .item,
-  .homepage-carousel .item img {
-    height: 240px;
-  }
-
-}
-
-.highlight {
-  color: #c8102e;
-  font-weight: 600;
-}
-</style>
+  <div class="home-panel home-affiliation">
+    <img src="{{ base }}/images/sponsorpic/Logo_NEU.jpg" alt="Northeastern University logo">
+    <p>The Goodwill Computing Lab is part of Northeastern University.</p>
+  </div>
+</section>

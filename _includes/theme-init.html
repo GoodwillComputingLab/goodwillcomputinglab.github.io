@@ -1,0 +1,33 @@
+<script>
+  /* Light / dark theme. Runs in <head> so the right colors are applied
+     before the page paints (no white flash at night).
+     By default the theme follows the time of day: light 07:00–19:00, dark otherwise.
+     Picking Light or Dark in the navbar overrides it (saved in localStorage).
+     Picking the theme that the clock would choose anyway clears the override,
+     so the site goes back to following the time of day. */
+  (function () {
+    var KEY = 'gcl-theme', DAY_START = 7, DAY_END = 19, root = document.documentElement;
+    function mode() {
+      try { var m = localStorage.getItem(KEY); return m === 'light' || m === 'dark' ? m : 'auto'; }
+      catch (e) { return 'auto'; }
+    }
+    function byTime() {
+      var h = new Date().getHours();
+      return h >= DAY_START && h < DAY_END ? 'light' : 'dark';
+    }
+    function apply() {
+      var m = mode();
+      root.setAttribute('data-theme-mode', m);
+      root.setAttribute('data-theme', m === 'auto' ? byTime() : m);
+    }
+    window.gclTheme = {
+      set: function (m) {
+        try { m === byTime() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, m); } catch (e) {}
+        apply();
+      }
+    };
+    apply();
+    /* in auto mode, switch over at 07:00 / 19:00 without a reload */
+    setInterval(function () { if (mode() === 'auto') apply(); }, 60000);
+  })();
+</script>

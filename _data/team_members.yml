@@ -48,7 +48,7 @@ student_categories:
         webpage: https://www.linkedin.com/in/wpranathi/
         email: wuppuluru.p@northeastern.edu
 
-  - text: "Goodwill PhD Alumni "
+  - text: "Goodwill PhD Alumni"
     individuals:
       - name: Tirthak Patel
         photo: tirthak_patel.jpg
@@ -80,11 +80,14 @@ student_categories:
   #       webpage: 
   #       email: wang.danie@northeastern.edu
 
+# Lab friends. Optional fields: info (one line), webpage (personal homepage URL).
 friends:
-  - name: Hanfei Yu 
-    info: PhD Candidate at SIT
+  - name: Hanfei Yu
+    info: PhD Candidate at Stevens Institute of Technology (SIT)
+    webpage: https://hanfeiyu.github.io/
   - name: Sidi Lu
-    info: PhD	Advisee/Mentee at Wayne State University (now AP at William & Mary)
+    info: PhD Advisee/Mentee at Wayne State University (now Assistant Professor at William & Mary)
+    webpage: https://sidilu.org/
   - name: Dan Silver
-  - name: Rui Li
+    webpage: https://www.linkedin.com/in/danielbsilver/
 

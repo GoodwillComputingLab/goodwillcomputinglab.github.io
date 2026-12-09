@@ -3,7 +3,7 @@
 	<div class="container-fluid">
 	  <div class="row">
 		<div class="col-sm-5">
-		  <p>&copy 2024 Goodwill Computing Lab. </p>
+		  <p>&copy; {{ site.time | date: '%Y' }} Goodwill Computing Lab.</p>
 		</div>
 	  </div>
 	</div>
@@ -11,4 +11,34 @@
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<!-- fallback when Google's CDN is blocked or unreachable -->
+<script>window.jQuery || document.write('<script src="https://cdn.jsdelivr.net/npm/jquery@1.11.3/dist/jquery.min.js"><\/script>')</script>
 <script src="{{ site.url }}{{ site.baseurl }}/js/bootstrap.min.js"></script>
+<script>
+  /* Theme switch menu in the navbar (see _includes/theme-init.html).
+     Plain JavaScript, so it works even if jQuery/Bootstrap fail to load. */
+  (function () {
+    var sw = document.querySelector('.theme-switch');
+    if (!sw) return;
+    var btn = sw.querySelector('.theme-toggle');
+    function setOpen(open) {
+      sw.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!sw.classList.contains('open'));
+    });
+    var opts = sw.querySelectorAll('[data-theme-pref]');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        window.gclTheme.set(this.getAttribute('data-theme-pref'));
+        setOpen(false);
+      });
+    }
+    document.addEventListener('click', function (e) { if (!sw.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  })();
+</script>
