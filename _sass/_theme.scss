@@ -169,12 +169,8 @@ html[data-theme="dark"] {
   .year-nav a { background: var(--c-surface); border-color: var(--c-line); color: var(--c-link); }
   .pub-link:hover, .year-nav a:hover { background: #DC143C; border-color: #DC143C; color: #fff; }
 
-  /* join us */
-  .join-hero { border-bottom-color: var(--c-line); }
-  .join-kicker { color: var(--c-accent); }
-  .join-email { color: var(--c-muted); }
-  .join-info-card { background: var(--c-surface-2); }
-  .join-button, .join-button:hover { color: #fff; }
+  /* recognition: lighter gold for the "Honor" badge on dark backgrounds */
+  .rec-badge-honor { color: #e3b25b; border-color: rgba(227, 178, 91, .45); background: rgba(227, 178, 91, .1); }
 
   /* community */
   .community-page, .community-section li { color: var(--c-text); }

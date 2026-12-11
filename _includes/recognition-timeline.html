@@ -1,0 +1,26 @@
+{% comment %}
+  Year-grouped timeline used on the Group Recognition page.
+  Usage: {% include recognition-timeline.html items=site.data.recognition.papers %}
+  Each item: year, award, level (award|finalist|nominee|honor), optional venue/org, note.
+{% endcomment %}
+<div class="rec-timeline">
+  {% assign rec_years = include.items | group_by: "year" %}
+  {% for group in rec_years %}
+  <div class="rec-year">
+    <div class="rec-year-label">{{ group.name }}</div>
+    <ul class="rec-year-items">
+      {% for item in group.items %}
+      <li class="rec-paper">
+        <span class="rec-badge rec-badge-{{ item.level }}">{% case item.level %}{% when "award" %}Award{% when "finalist" %}Finalist{% when "honor" %}Honor{% else %}Nominee{% endcase %}</span>
+        <div>
+          <div class="rec-paper-title">{{ item.award }}</div>
+          {% if item.venue %}<div class="rec-paper-venue">{{ item.venue }}</div>{% endif %}
+          {% if item.org %}<div class="rec-paper-venue">{{ item.org }}</div>{% endif %}
+          {% if item.note %}<p class="rec-paper-note">{{ item.note }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>

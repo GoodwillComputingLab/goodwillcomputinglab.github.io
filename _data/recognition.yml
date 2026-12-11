@@ -1,0 +1,351 @@
+# Group Recognition page (_pages/recognition.md).
+# Newest first within each list.
+# "level" sets the badge: award | finalist | nominee | honor
+# Optional fields: venue / org (one line), note (a sentence or two),
+#                  recipient + photo (students; photo is a file in images/teampic/web/).
+#                  Leave out "recipient" to show the award without a name.
+
+# ---------------------------------------------------------------------------
+papers:
+  - year: 2024
+    award: Best Student Paper Finalist (first of the four accepted papers)
+    level: finalist
+    venue: 37th IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2024
+    award: Best Student Paper Finalist (second of the four accepted papers)
+    level: finalist
+    venue: 37th IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2023
+    award: Best Paper Finalist
+    level: finalist
+    venue: 36th IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2023
+    award: Karsten Schwan Best Paper Award
+    level: award
+    venue: 32nd ACM International Symposium on High-Performance Parallel and Distributed Computing (HPDC)
+
+  - year: 2022
+    award: Best Paper Award Finalist
+    level: finalist
+    venue: Design Automation and Test in Europe (DATE) Conference
+
+  - year: 2022
+    award: Outstanding Paper Award
+    level: award
+    venue: 26th IEEE High Performance Extreme Computing (HPEC) Conference
+
+  - year: 2021
+    award: Outstanding Student Paper Award
+    level: award
+    venue: 25th IEEE High Performance Extreme Computing (HPEC) Conference
+
+  - year: 2020
+    award: Best Paper Finalist
+    level: finalist
+    venue: 33rd IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2020
+    award: Best Student Paper Finalist
+    level: finalist
+    venue: 33rd IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2020
+    award: Best Paper Finalist
+    level: finalist
+    venue: 39th IEEE/ACM International Conference on Computer Aided Design (ICCAD)
+
+  - year: 2016
+    award: Best Student Paper Finalist
+    level: finalist
+    venue: 29th IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2014
+    award: Best Paper Finalist
+    level: finalist
+    venue: 44th IEEE/IFIP Dependable Systems and Networks (DSN) Conference
+
+  - year: 2014
+    award: Best Paper Finalist
+    level: finalist
+    venue: 27th IEEE/ACM Supercomputing (SC) Conference
+
+  - year: 2012
+    award: Best Talk Award
+    level: award
+    venue: IBM Student Workshop for Frontiers of Cloud Computing, IBM T. J. Watson Research Center
+
+  - year: 2012
+    award: Best Paper Award Nominee
+    level: nominee
+    venue: 26th IEEE International Parallel & Distributed Processing Symposium (IPDPS)
+
+# ---------------------------------------------------------------------------
+# Awards and honors of the lab director, Prof. Devesh Tiwari
+director:
+  - year: 2024
+    award: Northeastern COE Martin Essigmann Outstanding Teaching Award
+    level: award
+    org: College of Engineering, Northeastern University
+    note: >-
+      Recognizes outstanding College of Engineering (COE) educators at Northeastern
+      University for excellence in teaching and for contributions to the art of teaching.
+
+  - year: 2024
+    award: IEEE TCSC Award for MCR Research Excellence in Scalable Computing
+    level: award
+    org: IEEE Technical Committee on Scalable Computing (TCSC), IEEE Computer Society
+    note: >-
+      Annually recognizes up to three mid-career researchers worldwide who have made
+      distinguished, influential, and long-lasting contributions in the field of scalable computing.
+
+  - year: 2023
+    award: Elected Member, IFIP Working Group 10.4 on Dependable Computing and Fault-Tolerance
+    level: honor
+    note: >-
+      Elected unanimously to the oldest IFIP working group for the computer systems
+      reliability area (established in 1981).
+
+  - year: 2023
+    award: Editorial Excellence Award
+    level: award
+    org: IEEE Transactions on Parallel & Distributed Systems (TPDS)
+    note: For exceptional editorial contributions to the IEEE TPDS journal.
+
+  - year: 2023
+    award: Northeastern COE Faculty Fellow
+    level: honor
+    org: College of Engineering, Northeastern University
+    note: >-
+      Recognizes the most promising Associate Professors who have demonstrated both
+      outstanding achievement and the potential for leadership in their respective
+      departments, the College and University, and in their discipline.
+
+  - year: 2023
+    award: Selected in Stanford University List of Top 2% Scientists Worldwide
+    level: honor
+
+  - year: 2022
+    award: Facebook (Meta) Faculty Research Award
+    level: award
+
+  - year: 2022
+    award: NSF CAREER Award
+    level: award
+    org: National Science Foundation
+    note: >-
+      CAREER project: "Qurious: Methods for Making Erroneous Near-term Quantum Computers
+      More Usable".
+
+  - year: 2022
+    award: Program Chair Award, ACM HPDC Conference
+    level: award
+    note: >-
+      For building a strong and innovative technical program and introducing novel
+      peer-review elements at the 31st ACM International Symposium on High-Performance
+      Parallel and Distributed Computing (HPDC).
+
+  - year: 2022
+    award: Editorial Excellence Award
+    level: award
+    org: IEEE Transactions on Parallel & Distributed Systems (TPDS)
+    note: For exceptional editorial contributions to the IEEE TPDS journal.
+
+  - year: 2021
+    award: Selected in Stanford University List of Top 2% Scientists Worldwide
+    level: honor
+
+  - year: 2021
+    award: Rising Star in Dependability Award
+    level: award
+    org: IEEE TC on Dependable Computing and Fault Tolerance (TCFT) and IFIP WG 10.4
+    note: >-
+      The highest honor for early-career researchers in the dependable and fault-tolerance
+      research community, given to a single researcher every year. Presented at the 51st
+      Annual IEEE/IFIP Dependable Systems and Networks (DSN) Conference.
+
+  - year: 2019
+    award: Professor of the Year
+    level: award
+    org: IEEE HKN Northeastern University student chapter
+
+  - year: 2018
+    award: Inducted in the IEEE/IFIP DSN Conference Hall of Fame
+    level: honor
+    note: Researchers with six or more papers in the DSN conference are inducted in the Hall of Fame.
+
+  - year: 2015
+    award: UT-Battelle ORNL Lab-wide Award Nomination for Outstanding Research Accomplishment
+    level: nominee
+    org: Oak Ridge National Laboratory
+
+  - year: 2015
+    award: Division Director Appreciation Award
+    level: award
+    org: Oak Ridge National Laboratory
+    note: For significant contributions toward the operational assessment effort.
+
+  - year: 2013
+    award: University-wide Outstanding Teaching Assistant Award
+    level: award
+    org: NC State University
+    note: >-
+      For outstanding performance as a graduate student instructor for an introductory
+      computer systems programming course (ECE 209).
+
+  - year: 2011
+    award: 1st Place Winner
+    level: award
+    org: Qualcomm Inc.
+    note: University-wide Android web browser performance optimization competition organized by Qualcomm Inc.
+
+# ---------------------------------------------------------------------------
+# Awards received by students while active members of the Goodwill Computing Lab
+honors:
+  - year: 2024
+    award: Machine Learning and Systems Rising Stars
+    recipient: Baolin Li
+    photo: baolin_li.jpg
+    level: award
+    note: >-
+      Awarded to a cohort of early to late-stage and recently graduated PhD students at
+      the intersection of machine learning and systems.
+
+  - year: 2024
+    award: COE Outstanding Graduate Research Award
+    org: College of Engineering, Northeastern University
+    recipient: Baolin Li
+    photo: baolin_li.jpg
+    level: award
+
+  - year: 2023
+    award: ACM-IEEE CS George Michael Memorial HPC Award
+    org: ACM and IEEE Computer Society
+    recipient: Rohan Basu Roy
+    photo: rohan.jpg
+    level: award
+    note: >-
+      Considered one of the top honors in the HPC research field for PhD students, given
+      annually to 2–3 PhD students worldwide for sustained research excellence in HPC.
+
+  - year: 2023
+    award: ACM Doctoral Dissertation Award Nomination from Northeastern
+    org: ACM
+    recipient: Tirthak Patel
+    photo: tirthak_patel.jpg
+    level: nominee
+    note: >-
+      ACM allows only two nominations per university. Selected as one of the two Northeastern
+      nominees by a selection committee after receiving nominations from both Khoury and COE faculty.
+
+  - year: 2023
+    award: Cadence Diversity in Technology Award
+    org: Cadence
+    recipient: Ana Solorzano
+    photo: ana_solarzano.jpg
+    level: award
+    note: >-
+      Awarded to a select group of early-stage graduate students from underrepresented
+      backgrounds who demonstrate excellence in academic achievement.
+
+  - year: 2023
+    award: COE Outstanding Graduate Research Award
+    org: College of Engineering, Northeastern University
+    recipient: Rohan Basu Roy
+    photo: rohan.jpg
+    level: award
+
+  - year: 2023
+    award: Machine Learning and Systems Rising Stars
+    recipient: Rohan Basu Roy
+    photo: rohan.jpg
+    level: award
+    note: >-
+      Awarded to a cohort of early to late-stage and recently graduated PhD students at
+      the intersection of machine learning and systems.
+
+  - year: 2022
+    award: University-wide Outstanding Graduate Student Award in Research
+    org: Northeastern University
+    recipient: Tirthak Patel
+    photo: tirthak_patel.jpg
+    level: award
+    note: >-
+      The highest honor given to the top 3–4 PhD students annually across all colleges and
+      departments who have shown an exceptional ability to conduct high-level research and
+      make contributions to the scholarly literature in their fields.
+
+  - year: 2022
+    award: ACM SIGHPC/Intel Computational & Data Science Fellowship
+    org: ACM SIGHPC and Intel
+    recipient: Ana Solorzano
+    photo: ana_solarzano.jpg
+    level: award
+    note: >-
+      Awarded to a select group of early-stage graduate students who demonstrate excellence
+      in both academic achievement and community leadership.
+
+  - year: 2022
+    award: COE MS Outstanding Leadership Award
+    org: College of Engineering, Northeastern University
+    level: award
+    note: >-
+      Recognizes strong leadership skills during the program via experiential learning,
+      research, and coursework.
+
+  - year: 2022
+    award: Northeastern University Nominee for the JP Morgan PhD Fellowship
+    org: JP Morgan
+    recipient: Rohan Basu Roy
+    photo: rohan.jpg
+    level: nominee
+    note: Only two nominees allowed per university by JP Morgan.
+
+  - year: 2022
+    award: Department Nominee for the Microsoft PhD Fellowship
+    org: Microsoft
+    recipient: Rohan Basu Roy
+    photo: rohan.jpg
+    level: nominee
+    note: Only four nominees allowed per academic department from a single university by Microsoft.
+
+  - year: 2022
+    award: Northeastern University Nominee for the Google PhD Fellowship
+    org: Google
+    recipient: Baolin Li
+    photo: baolin_li.jpg
+    level: nominee
+    note: Only four nominees allowed from a single university by Google.
+
+  - year: 2021
+    award: ACM-IEEE CS George Michael Memorial HPC Award
+    org: ACM and IEEE Computer Society
+    recipient: Tirthak Patel
+    photo: tirthak_patel.jpg
+    level: award
+    note: >-
+      Considered one of the top honors in the HPC research field for PhD students, given
+      annually to 2–3 PhD students worldwide for sustained research excellence in HPC.
+
+  - year: 2021
+    award: Department Nominee for the Intel-ACM SIGHPC Computational & Data Science Fellowship
+    org: ACM SIGHPC and Intel
+    level: nominee
+    note: Only a single nominee allowed per academic department from a single university.
+
+  - year: 2021
+    award: Northeastern University Nominee for the Google PhD Fellowship
+    org: Google
+    recipient: Tirthak Patel
+    photo: tirthak_patel.jpg
+    level: nominee
+    note: Only a single nominee allowed per university by Google.
+
+  - year: 2020
+    award: COE Outstanding Graduate Research Award
+    org: College of Engineering, Northeastern University
+    recipient: Tirthak Patel
+    photo: tirthak_patel.jpg
+    level: award

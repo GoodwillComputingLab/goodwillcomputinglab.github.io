@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Group Recognition page (_pages/recognition.md, data in _data/recognition.yml)
+   Colors come from the theme variables in _theme.scss (light / dark).
+   ========================================================================== */
+
+$rec-red: #c8102e;
+$rec-gold: #b7791f;
+
+.rec-page { padding: 10px 0 40px; }
+
+/* ---------- header ---------- */
+.rec-header {
+  h1 {
+    margin: 0 0 6px;
+    color: var(--c-heading);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+
+  > p {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 16px;
+  }
+}
+
+/* ---------- sections ---------- */
+.rec-section { margin-top: 42px; }
+
+.rec-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-heading);
+  font-size: 22px;
+  font-weight: 700;
+
+  svg { width: 22px; height: 22px; color: var(--c-accent); }
+}
+
+/* ---------- badges ---------- */
+.rec-badge {
+  display: inline-block;
+  flex: 0 0 auto;
+  min-width: 70px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.rec-badge-award    { background: $rec-red; color: #fff; }
+.rec-badge-finalist { border-color: rgba($rec-red, .45); color: var(--c-accent); background: rgba($rec-red, .06); }
+.rec-badge-honor    { border-color: rgba($rec-gold, .5); color: $rec-gold; background: rgba($rec-gold, .08); }
+.rec-badge-nominee  { border-color: var(--c-line); color: var(--c-muted); background: var(--c-surface-2); }
+
+/* ---------- best paper timeline ---------- */
+.rec-timeline {
+  position: relative;
+  padding-left: 0;
+}
+
+.rec-year {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 18px;
+  position: relative;
+  padding-bottom: 18px;
+
+  /* vertical line between years */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 0;
+    left: 41px;
+    width: 2px;
+    background: var(--c-line);
+  }
+  &:last-child::before { display: none; }
+}
+
+.rec-year-label {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  padding: 4px 0;
+  border: 2px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-heading);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.rec-year-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.rec-paper {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--c-line);
+
+  &:first-child { border-top: 0; }
+
+  .rec-badge { width: 84px; margin-top: 2px; }   /* same width, so titles line up */
+}
+
+.rec-paper-title {
+  color: var(--c-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rec-section-intro {
+  margin: -6px 0 18px;
+  color: var(--c-muted);
+  font-size: 14.5px;
+}
+
+.rec-paper-note {
+  margin: 6px 0 0;
+  color: var(--c-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.rec-paper-venue {
+  margin-top: 2px;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- honors cards ---------- */
+.rec-honors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rec-honor {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($rec-red, .35);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.rec-honor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.rec-honor-year {
+  color: var(--c-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rec-honor-title {
+  margin: 0 0 4px;
+  color: var(--c-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rec-honor-org {
+  color: var(--c-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.rec-honor-note {
+  flex: 1;
+  margin: 10px 0 0;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.rec-recipient {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-line);
+  color: var(--c-heading);
+  font-size: 14.5px;
+  font-weight: 700;
+
+  /* reset the global "#gridid img" margins/shadow */
+  #gridid & img {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    box-shadow: none;
+  }
+}
+
+.rec-recipient-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba($rec-red, .09);
+  color: var(--c-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .rec-honors { grid-template-columns: 1fr; }
+
+  .rec-year {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    &::before { display: none; }
+  }
+  .rec-year-label { justify-self: start; padding: 3px 14px; }
+
+  .rec-paper { flex-direction: column; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-honor { transition: none; }
+  .rec-honor:hover { transform: none; }
+}

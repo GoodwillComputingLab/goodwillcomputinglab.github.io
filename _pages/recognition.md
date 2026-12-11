@@ -6,31 +6,62 @@ sitemap: false
 permalink: /recognition/
 ---
 
-# Group Recognition
+{% assign base = site.url | append: site.baseurl %}
+{% assign rec = site.data.recognition %}
+{% capture icon_trophy %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>{% endcapture %}
+{% capture icon_star %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>{% endcapture %}
+{% capture icon_medal %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10.2L6 3h4l2 4 2-4h4l-2.5 7.2"/></svg>{% endcapture %}
 
-### Best Paper Recognition
+<div class="rec-page" markdown="0">
 
-- Best Paper Award Finalist, Design Automation and Test in Europe (DATE) Conference, 2022.
-- Outstanding Paper Award, 26th IEEE High Performance Extreme Computing (HPEC) Conference, 2022.
-- Outstanding Student Paper Award, 25th IEEE High Performance Extreme Computing (HPEC) Conference, 2021.
-- Best Paper Finalist, 33th IEEE/ACM Supercomputing (SC) Conference, 2020.
-- Best Student Paper Finalist, 33th IEEE/ACM Supercomputing (SC) Conference, 2020.
-- Best Paper Finalist, 39th IEEE/ACM International Conference On Computer Aided Design (ICCAD), 2020.
-- Best Student Paper Finalist, 29th IEEE/ACM Supercomputing (SC) Conference, 2016.
-- Best Paper Finalist, 44th IEEE/IFIP Dependable Systems and Networks (DSN) Conference, 2014.
-- Best Paper Finalist, 27th IEEE/ACM Supercomputing (SC) Conference, 2014.
-- Best Talk Award, 2012, IBM Student Workshop for Frontiers of Cloud Computing at IBM T J Watson Research Center, 2012.
-- Best Paper Award Nominee, 26th IEEE Int'l Parallel & Distributed Processing Symposium (IPDPS), 2012.
+<header class="rec-header">
+  <h1>Group Recognition</h1>
+  <p>Paper awards, fellowships, and honors received by the Goodwill Lab director and students.</p>
+</header>
 
-### Fellowship Awards and Honors
+<!-- Best paper recognition: timeline grouped by year -->
+<section class="rec-section">
+  <h2 class="rec-heading">{{ icon_trophy }}Best Paper Recognition</h2>
 
-- University-wide Outstanding Graduate Student Award in Research (Northeastern University), 2022. Awarded to Tirthak Patel. Highest honor given to top 3-4 PhD students annually across all colleges and departments who have shown an exceptional ability to conduct high-level research and make contributions to the scholarly literature in their fields, 2022.
-- ACM SIGHPC/Intel Computational & Data Science Fellowships Award, 2022. Awarded to Ana Solorzano. Awarded to a select group of early-stage graduate students who demonstrate excellence in both academic achievement and community leadership.
-- COE MS Outstanding Leadership Award (Northeastern University), 2022. Awarded to Emily Costa by the College of Engineering for strong leadership skills during the program via experiential learning, research, and coursework, 2020.
-- Northeastern University Nominee for the JP Morgan PhD Fellowship, 2022. Only two nominees allowed per University by JP Morgan (Rohan Basu Roy).
-- Department Nominee for the Microsoft PhD Fellowship, 2022. Only four nominees allowed per academic department from a single University by Microsoft (Rohan Basu Roy).
-- Northeastern University Nominee for the Google PhD Fellowship, 2022. Only four nominees allowed from a single University by Google (Baolin Li).
-- ACM-IEEE CS George Michael Memorial HPC Award, 2021. Awarded to Tirthak Patel. Considered one of the top honors in the HPC research field for PhD students and given annually to 2-3 PhD students world-wide for sustained research excellence in the HPC field, 2021.
-- Department Nominee for the Intel-ACM SIGHPC Computational & Data Science Fellowship, 2021. Only a single nominee allowed per academic department from a single University (Emily Costa).
-- Northeastern University Nominee for the Google PhD Fellowship, 2021. Only a single nominee allowed per University by Google (Tirthak Patel).
-- COE Outstanding Graduate Research Award (Northeastern University), 2020. Awarded to Tirthak Patel by the College of Engineering, Northeastern University, 2020.
+  {% include recognition-timeline.html items=rec.papers %}
+</section>
+
+<!-- Director: awards and honors of Prof. Devesh Tiwari -->
+<section class="rec-section">
+  <h2 class="rec-heading">{{ icon_star }}Director Awards and Honors</h2>
+  <p class="rec-section-intro">Recognition received by the lab director, Prof. Devesh Tiwari.</p>
+  {% include recognition-timeline.html items=rec.director %}
+</section>
+
+<!-- Students: cards -->
+<section class="rec-section">
+  <h2 class="rec-heading">{{ icon_medal }}Student Awards and Honors</h2>
+  <p class="rec-section-intro">Recognition received by students while active members of the Goodwill Computing Lab.</p>
+
+  <div class="rec-honors">
+    {% for item in rec.honors %}
+    {% assign parts = item.recipient | split: ' ' %}
+    <article class="rec-honor">
+      <div class="rec-honor-top">
+        <span class="rec-badge rec-badge-{{ item.level }}">{% case item.level %}{% when "award" %}Award{% when "honor" %}Honor{% else %}Nominee{% endcase %}</span>
+        <span class="rec-honor-year">{{ item.year }}</span>
+      </div>
+      <h3 class="rec-honor-title">{{ item.award }}</h3>
+      {% if item.org %}<div class="rec-honor-org">{{ item.org }}</div>{% endif %}
+      {% if item.note %}<p class="rec-honor-note">{{ item.note }}</p>{% endif %}
+      {% if item.recipient %}
+      <div class="rec-recipient">
+        {% if item.photo %}
+        <img src="{{ base }}/images/teampic/web/{{ item.photo }}" alt="" loading="lazy">
+        {% else %}
+        <span class="rec-recipient-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
+        {% endif %}
+        <span>{{ item.recipient }}</span>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+</div>
