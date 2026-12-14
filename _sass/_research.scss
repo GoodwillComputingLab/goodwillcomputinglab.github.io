@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Research page (_pages/research.md, content in _data/research.yml)
+   Colors come from the theme variables in _theme.scss (light / dark).
+   ========================================================================== */
+
+$rs-red: #c8102e;
+
+.rs-page {
+  padding: 6px 0 40px;
+
+  /* undo the site-wide img margins / rounded corners */
+  img { margin: 0; border-radius: 0; }
+}
+
+/* ---------- banner ---------- */
+.rs-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: #0b0f14;
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+  isolation: isolate;
+}
+
+.rs-hero-bg {
+  position: absolute;
+  inset: -2%;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  animation: rs-drift 28s ease-in-out infinite alternate;
+}
+
+/* darken toward the text, with a hint of the lab red */
+.rs-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(8, 11, 16, .92) 0%, rgba(8, 11, 16, .78) 45%, rgba(8, 11, 16, .35) 100%),
+    linear-gradient(0deg, rgba($rs-red, .25), rgba($rs-red, 0) 40%);
+}
+
+@keyframes rs-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-2%, -1%, 0); }
+}
+
+.rs-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 400px;
+  padding: 44px 44px 0;
+}
+
+.rs-hero-kicker {
+  margin: 0 0 14px;
+  color: #ff8d9c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    margin-right: 10px;
+    background: currentColor;
+    vertical-align: middle;
+  }
+}
+
+.rs-hero-title {
+  max-width: 620px;
+  margin: 0 0 34px;
+  color: #fff !important;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.rs-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 -44px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+
+  a {
+    display: block;
+    padding: 16px 20px 20px;
+    border-left: 1px solid rgba(255, 255, 255, .14);
+    color: rgba(255, 255, 255, .86) !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background-color .2s ease, color .2s ease;
+
+    &:first-child { border-left: 0; padding-left: 44px; }
+
+    span {
+      display: block;
+      margin-bottom: 6px;
+      color: #ff8d9c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    &:hover, &:focus {
+      background: rgba(255, 255, 255, .07);
+      color: #fff !important;
+      text-decoration: none;
+    }
+  }
+}
+
+/* ---------- research areas ---------- */
+.rs-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 52px;
+  align-items: center;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--c-line);
+  scroll-margin-top: 70px;   /* keep anchors clear of the fixed navbar */
+}
+
+.rs-area-flip .rs-text  { order: 2; }
+.rs-area-flip .rs-media { order: 1; }
+
+.rs-num {
+  display: block;
+  margin-bottom: 4px;
+  color: transparent;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.04em;
+  -webkit-text-stroke: 1.5px var(--c-accent);
+  opacity: .55;
+}
+
+.rs-text h2 {
+  margin: 0 0 14px;
+  color: var(--c-heading);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+.rs-summary {
+  margin: 0 0 24px;
+  color: var(--c-muted);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.rs-papers-head {
+  margin: 0 0 6px;
+  color: var(--c-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.rs-papers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { border-bottom: 1px dashed var(--c-line); }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 9px 0;
+    color: var(--c-heading);
+    transition: color .15s ease;
+
+    &:hover, &:focus { color: var(--c-accent); text-decoration: none; }
+  }
+}
+
+.rs-paper-name {
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rs-paper-venue {
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* ---------- media: photo with a paper figure pinned over it ---------- */
+.rs-media {
+  position: relative;
+  padding-bottom: 36px;
+}
+
+.rs-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+}
+
+.rs-area:hover .rs-photo img { transform: scale(1.04); }
+
+.rs-fig {
+  margin: 0;
+  padding: 10px 10px 8px;
+  border-radius: 12px;
+  background: #fff;   /* the paper figures are drawn on white */
+  box-shadow: 0 14px 34px rgba(16, 24, 40, .18);
+
+  img { display: block; width: 100%; height: auto; }
+
+  figcaption {
+    margin: 8px 2px 0;
+    color: #5b6470;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-align: left;
+  }
+}
+
+.rs-photo + .rs-fig {
+  position: absolute;
+  bottom: 0;
+  left: -26px;
+  width: 70%;
+}
+
+.rs-area-flip .rs-photo + .rs-fig { left: auto; right: -26px; }
+
+/* areas without a photo: figures on a dotted "blueprint" panel */
+.rs-media-figs {
+  padding: 30px 28px 34px;
+  border-radius: 18px;
+  background-color: var(--c-surface-2);
+  background-image: radial-gradient(var(--c-line) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  border: 1px solid var(--c-line);
+
+  .rs-fig { position: relative; width: 88%; }
+  .rs-fig-2 { width: 80%; margin: -6px 0 0 auto; }
+}
+
+/* ---------- call to action ---------- */
+.rs-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 48px;
+  padding: 28px 30px;
+  border: 1px solid var(--c-line);
+  border-left: 4px solid $rs-red;
+  border-radius: 16px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+
+  h2 {
+    margin: 0 0 4px;
+    color: var(--c-heading);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  p { margin: 0; color: var(--c-muted); }
+}
+
+.rs-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rs-btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-heading) !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+
+  &:hover, &:focus { border-color: $rs-red; color: var(--c-accent) !important; text-decoration: none; }
+}
+
+.rs-btn-primary {
+  border-color: $rs-red;
+  background: $rs-red;
+  color: #fff !important;
+
+  &:hover, &:focus { background: #a00d25; color: #fff !important; }
+}
+
+/* ---------- scroll reveal (only when JS turns it on) ---------- */
+html.rs-reveal .rs-page .rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+html.rs-reveal .rs-page .rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .rs-hero-title { font-size: 34px; }
+  .rs-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-index a:nth-child(3) { border-left: 0; padding-left: 44px; }
+  .rs-index a:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+}
+
+@media (max-width: 768px) {
+  .rs-hero, .rs-hero-inner { min-height: 0; }
+  .rs-hero-inner { padding: 32px 22px 0; }
+  .rs-hero-title { font-size: 27px; margin-bottom: 24px; }
+  .rs-index { margin: 0 -22px; }
+  .rs-index a, .rs-index a:first-child, .rs-index a:nth-child(3) { padding-left: 22px; }
+
+  .rs-area { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
+  .rs-area-flip .rs-text, .rs-area-flip .rs-media { order: 0; }
+  .rs-num { font-size: 64px; }
+  .rs-text h2 { font-size: 25px; }
+  .rs-papers { grid-template-columns: 1fr; }
+
+  .rs-photo + .rs-fig,
+  .rs-area-flip .rs-photo + .rs-fig { left: auto; right: 12px; width: 78%; }
+  .rs-media-figs { padding: 20px 16px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-hero-bg { animation: none; }
+  .rs-photo img { transition: none; }
+  .rs-area:hover .rs-photo img { transform: none; }
+}

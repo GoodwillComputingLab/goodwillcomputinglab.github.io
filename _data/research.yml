@@ -1,0 +1,178 @@
+# Research page (_pages/research.md).
+# Each area: id (used as #anchor), title, summary, optional photo (images/...),
+# figure (images/artifacts/...) + figure_caption, and selected papers.
+# Paper fields: name (short name shown), venue, year (links to that year on the publications page),
+#               title (full title, shown on hover).
+
+areas:
+  - id: quantum
+    title: Quantum Computing Systems
+    summary: >-
+      Today's quantum computers are noisy and error-prone. We build system software that gets
+      correct answers out of them anyway: estimating the right output from noisy runs, mapping
+      and compiling circuits around hardware errors, and designing compilers for emerging
+      technologies such as neutral-atom and photonic machines. We also test what near-term
+      quantum machines can do for machine learning, optimization, and chemistry.
+    photo: images/quantum_computer.jpg
+    photo_alt: A quantum computer
+    figure: images/artifacts/asplos21_qraft.png
+    figure_caption: QRAFT, ASPLOS 2021
+    papers:
+      - name: VERITAS
+        venue: SC
+        year: 2020
+        title: "VERITAS: Accurately Estimating the Correct Output on Noisy Intermediate-Scale Quantum Computers"
+      - name: QRAFT
+        venue: ASPLOS
+        year: 2021
+        title: "QRAFT: Reverse Your Quantum Circuit and Know the Correct Program Output"
+      - name: QUEST
+        venue: ASPLOS
+        year: 2022
+        title: "QUEST: Systematically Approximating Quantum Circuits for Higher Output Fidelity"
+      - name: Geyser
+        venue: ISCA
+        year: 2022
+        title: "Geyser: A Compilation Framework for Quantum Computing with Neutral Atoms"
+      - name: GRAPHINE
+        venue: SC
+        year: 2023
+        title: "GRAPHINE: Generating Application-Specific Neutral Atom Topologies for Improved Quantum Computing Performance"
+      - name: ObliQ
+        venue: SIGMETRICS
+        year: 2026
+        title: "ObliQ: Solving Quadratic Unconstrained Binary Optimization Problems on Real Photonic Quantum Machines"
+      - name: ZenKO
+        venue: SC
+        year: 2026
+        title: "ZenKO: Guided and Iterative Quantum-Classical Method for Molecular Electronic Structure Using Sample-Based Quantum Diagonalization"
+
+  - id: sustainability
+    title: Sustainable Computing
+    summary: >-
+      Large-scale computing leaves a footprint well beyond its electricity bill. We measure and
+      model the carbon and water footprint of supercomputers, cloud datacenters, and AI
+      workloads, and even the forever chemicals in their supply chain. Then we build schedulers
+      and runtimes that shrink that footprint, from carbon-aware serverless scheduling to
+      deciding how a datacenter should use water for cooling.
+    photo: images/home/cooling_tower.jpg
+    photo_alt: Datacenter cooling towers
+    figure: images/artifacts/ipdps26_watersplit.png
+    figure_caption: WaterSplit, IPDPS 2026
+    papers:
+      - name: Sustainable HPC
+        venue: SC
+        year: 2023
+        title: "Sustainable HPC: Modeling, Characterization, and Implications of Carbon Footprint in Modern HPC Systems"
+      - name: EcoLife
+        venue: SC
+        year: 2024
+        title: "EcoLife: Carbon-Aware Serverless Function Scheduling for Sustainable Computing"
+      - name: Sprout
+        venue: EMNLP
+        year: 2024
+        title: "Sprout: Green Generative AI with Carbon-Efficient LLM Inference"
+      - name: WaterWise
+        venue: PPoPP
+        year: 2025
+        title: "WaterWise: Co-optimizing Carbon- and Water-Footprint Toward Environmentally Sustainable Cloud Computing"
+      - name: ForgetMeNot
+        venue: SIGMETRICS
+        year: 2025
+        title: "ForgetMeNot: Understanding and Modeling the Impact of Forever Chemicals Toward Sustainable Large-Scale Computing"
+      - name: ThirstyFLOPS
+        venue: SC
+        year: 2025
+        title: "ThirstyFLOPS: Water Footprint Modeling and Analysis Toward Sustainable HPC Systems"
+      - name: WaterSplit
+        venue: IPDPS
+        year: 2026
+        title: "WaterSplit: Coordinated On-Site and Off-Site Water Allocation For Sustainable Datacenter Cooling"
+
+  - id: serverless
+    title: Serverless and Cloud Computing
+    summary: >-
+      Serverless computing makes the cloud easy to use, but cold starts, keep-alive costs, and
+      I/O limits get in the way, especially for scientific workflows and machine learning. We
+      design techniques that make serverless faster and cheaper, make it practical for HPC
+      workflows and distributed reinforcement learning, and build cost-efficient ML inference
+      systems on heterogeneous cloud resources.
+    figure: images/artifacts/iiswc21_serverless.png
+    figure_caption: Serverless storage scalability study, IISWC 2021
+    figure2: images/artifacts/sc21_ribbon.png
+    figure2_caption: Ribbon, SC 2021
+    papers:
+      - name: Ribbon
+        venue: SC
+        year: 2021
+        title: "Ribbon: Cost-Effective and QoS-Aware Deep Learning Model Inference using a Diverse Pool of Cloud Computing Instances"
+      - name: IceBreaker
+        venue: ASPLOS
+        year: 2022
+        title: "IceBreaker: Warming Serverless Functions Better with Heterogeneity"
+      - name: Mashup
+        venue: PPoPP
+        year: 2022
+        title: "Mashup: Making Serverless Computing Useful for HPC Workflows via Hybrid Execution"
+      - name: DayDream
+        venue: SC
+        year: 2022
+        title: "DayDream: Executing Dynamic Scientific Workflows on Serverless Platforms with Hot Starts"
+      - name: Kairos
+        venue: HPDC
+        year: 2023
+        title: "Kairos: Building Cost-Efficient Machine Learning Inference Systems with Heterogeneous Cloud Resources"
+      - name: RainbowCake
+        venue: ASPLOS
+        year: 2024
+        title: "RainbowCake: Mitigating Cold-starts in Serverless with Layer-wise Container Caching and Sharing"
+      - name: StarShip
+        venue: SIGMETRICS
+        year: 2024
+        title: "StarShip: Mitigating I/O Bottlenecks in Serverless Computing for Scientific Workflows"
+      - name: Nitro
+        venue: VLDB
+        year: 2024
+        title: "Nitro: Boosting Distributed Reinforcement Learning with Serverless Computing"
+
+  - id: reliability
+    title: HPC Reliability, Storage, and I/O
+    summary: >-
+      Supercomputers and datacenters fail in ways that are hard to predict. Using long-term data
+      from large production systems, we study failures and repairs, GPU errors, disk and SSD
+      reliability, I/O behavior, and power, and turn what we learn into better ways to run
+      these machines: predicting disk failures, sharing I/O bandwidth fairly, and managing
+      power-constrained systems.
+    figure: images/artifacts/dsn21_failure.png
+    figure_caption: Multi-GPU node failures, DSN 2021
+    figure2: images/artifacts/fast20_disk.png
+    figure2_caption: Disk failure prediction, FAST 2020
+    papers:
+      - name: Failures in Large Scale Systems
+        venue: SC
+        year: 2017
+        title: "Failures in Large Scale Systems: Long-Term Measurement, Analysis, and Implications"
+      - name: PERQ
+        venue: HPDC
+        year: 2019
+        title: "PERQ: Fair and Efficient Power Management of Power-Constrained Large-Scale Computing Systems"
+      - name: Making Disk Failure Predictions SMARTer!
+        venue: FAST
+        year: 2020
+        title: "Making Disk Failure Predictions SMARTer!"
+      - name: GIFT
+        venue: FAST
+        year: 2020
+        title: "GIFT: A Coupon Based Throttle-and-Reward Mechanism for Fair and Efficient I/O Bandwidth Management on Parallel Storage Systems"
+      - name: Liquid-Cooled Systems
+        venue: HPCA
+        year: 2021
+        title: "Operating Liquid-Cooled Large-Scale Systems: Long-Term Monitoring, Reliability Analysis, and Efficiency Measures"
+      - name: Multi-GPU Failures
+        venue: DSN
+        year: 2021
+        title: "Examining Failures and Repairs on Supercomputers with Multi-GPU Compute Nodes"
+      - name: I/O Variability
+        venue: SC
+        year: 2021
+        title: "Systematically Inferring I/O Performance Variability by Examining Repetitive Job Behavior"
