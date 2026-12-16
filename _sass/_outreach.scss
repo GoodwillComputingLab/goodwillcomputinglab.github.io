@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Educational Outreach page (_pages/outreach.md, data in _data/teaching.yml)
+   Colors come from the theme variables in _theme.scss (light / dark).
+   ========================================================================== */
+
+$ed-red: #c8102e;
+
+.ed-page { padding: 10px 0 40px; }
+
+/* ---------- header ---------- */
+.ed-kicker {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba($ed-red, .08);
+  color: var(--c-accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ed-header {
+  h1 {
+    margin: 0 0 8px;
+    color: var(--c-heading);
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+}
+
+.ed-lead {
+  max-width: 640px;
+  margin: 0 0 26px;
+  color: var(--c-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ---------- teaching awards ---------- */
+.ed-awards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ed-award {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba($ed-red, .07), rgba($ed-red, 0) 55%),
+    var(--c-surface);
+  box-shadow: var(--shadow-sm);
+
+  p {
+    margin: 6px 0 0;
+    color: var(--c-muted);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+}
+
+.ed-award-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $ed-red;
+  color: #fff;
+
+  svg { width: 22px; height: 22px; }
+}
+
+.ed-award-top {
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ed-award-year { color: var(--c-accent); margin-right: 4px; }
+
+.ed-award-title {
+  margin-top: 2px;
+  color: var(--c-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- sections ---------- */
+.ed-section { margin-top: 40px; }
+
+.ed-heading {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-heading);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- course cards ---------- */
+.ed-courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ed-course {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+  /* thin red bar on top */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: $ed-red;
+    opacity: .85;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($ed-red, .35);
+    box-shadow: var(--shadow-lg);
+  }
+
+  h3 {
+    margin: 8px 0 14px;
+    color: var(--c-heading);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+}
+
+.ed-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ed-code {
+  color: var(--c-accent);
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.ed-level {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ed-level-undergraduate { background: rgba(34, 160, 107, .12); color: #1a7f55; }
+.ed-level-graduate      { background: rgba(70, 110, 200, .12); color: #3b5fb0; }
+
+.ed-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 3px 10px;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    background: var(--c-surface-2);
+    color: var(--c-text);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+}
+
+/* ---------- call to action ---------- */
+.ed-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 40px;
+  padding: 24px 26px;
+  border: 1px solid var(--c-line);
+  border-left: 4px solid $ed-red;
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+
+  h2 {
+    margin: 0 0 4px;
+    color: var(--c-heading);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p { margin: 0; color: var(--c-muted); }
+}
+
+.ed-cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ed-btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-heading) !important;
+  font-size: 14.5px;
+  font-weight: 600;
+
+  &:hover, &:focus { border-color: $ed-red; color: var(--c-accent) !important; text-decoration: none; }
+}
+
+.ed-btn-primary {
+  border-color: $ed-red;
+  background: $ed-red;
+  color: #fff !important;
+
+  &:hover, &:focus { background: #a00d25; color: #fff !important; }
+}
+
+/* ---------- dark mode tweaks for the level badges ---------- */
+html[data-theme="dark"] {
+  .ed-level-undergraduate { background: rgba(52, 199, 138, .15); color: #5fd3a2; }
+  .ed-level-graduate      { background: rgba(120, 160, 255, .15); color: #9db8ff; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .ed-awards, .ed-courses { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-course { transition: none; }
+  .ed-course:hover { transform: none; }
+}
