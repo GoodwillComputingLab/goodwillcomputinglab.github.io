@@ -85,8 +85,23 @@ papers:
 # ---------------------------------------------------------------------------
 # Awards and honors of the lab director, Prof. Devesh Tiwari
 director:
+  - year: 2026
+    award: ISC Jack Dongarra Early Career Award
+    level: award
+    org: ISC High Performance
+
+  - year: 2026
+    award: IEEE TCPP Outstanding Service and Contributions Award
+    level: award
+    org: IEEE Technical Community on Parallel Processing (TCPP)
+
+  - year: 2025
+    award: HPE Faculty Excellence Award
+    level: award
+    org: Hewlett Packard Enterprise (HPE)
+
   - year: 2024
-    award: Northeastern COE Martin Essigmann Outstanding Teaching Award
+    award: Northeastern COE Martin W. Essigmann Outstanding Teaching Award
     level: award
     org: College of Engineering, Northeastern University
     note: >-
@@ -100,6 +115,12 @@ director:
     note: >-
       Annually recognizes up to three mid-career researchers worldwide who have made
       distinguished, influential, and long-lasting contributions in the field of scalable computing.
+
+  - year: 2024
+    award: Editorial Excellence Award
+    level: award
+    org: IEEE Transactions on Parallel & Distributed Systems (TPDS)
+    note: For exceptional editorial contributions to the IEEE TPDS journal.
 
   - year: 2023
     award: Elected Member, IFIP Working Group 10.4 on Dependable Computing and Fault-Tolerance
